@@ -10,7 +10,7 @@ S.getItem=function(k){return this===L?g.call(this,P+k):g.call(this,k)};
 S.setItem=function(k,v){return this===L?s.call(this,P+k,v):s.call(this,k,v)};
 S.removeItem=function(k){return this===L?r.call(this,P+k):r.call(this,k)}}catch(e){}})();
 addEventListener('error',function(ev){if(window.__ok||window.__eb)return;var m=String((ev&&ev.message)||'error');if(/ResizeObserver|Script error|fetching the script/.test(m))return;window.__eb=1;function s(){var d=document.createElement('div');d.setAttribute('role','alert');d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99999;background:#B00020;color:#fff;padding:10px 14px;font:600 14px sans-serif';d.innerHTML='La app no pudo iniciar bien. Tus datos están guardados. <button id="__rl" style="margin-left:8px">Recargar</button><div style="font:12px monospace;opacity:.85;margin-top:4px;word-break:break-all"></div>';d.lastChild.textContent=m;document.body.appendChild(d);d.querySelector('#__rl').addEventListener('click',function(){location.reload()})}if(document.body)s();else addEventListener('DOMContentLoaded',s)});</script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dAfdMSozpAH3R2DA+iDF4I8HWBxZ0bG32B+CIRVA/LQ=' 'sha256-qU6DWBX1VQveXc9TeII3EBmDYmINnhxrhR7cnB9/C0k=' 'sha256-LQQDq2MlIkx30fwhcHKztKTq3Zc+ErxGVVPfYHqofsI=' 'sha256-qTUVFwDT7jtOQUGPpvZZ789mgKOS7fx5MgwbD3DRowo=' 'wasm-unsafe-eval' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://world.openfoodfacts.org; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dAfdMSozpAH3R2DA+iDF4I8HWBxZ0bG32B+CIRVA/LQ=' 'sha256-qU6DWBX1VQveXc9TeII3EBmDYmINnhxrhR7cnB9/C0k=' 'sha256-HDRFApY7NijeTbrMDxud4lzErs1ynaHzhAZWAiAGBRs=' 'sha256-qTUVFwDT7jtOQUGPpvZZ789mgKOS7fx5MgwbD3DRowo=' 'wasm-unsafe-eval' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://world.openfoodfacts.org; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0B1F3A">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3111,7 +3111,7 @@ const _su=selUI;selUI=function(){_su.apply(this,arguments);try{const b=document.
 const o=b.onclick;b.onclick=function(){const r=document.getElementById('afmp'),sel=picked(r);if(!sel.length){toast('Elige al menos un momento de comida');return}const n0=S.foods.length;o.apply(this,arguments);if(S.foods.length>n0){const f=S.foods[S.foods.length-1];assign(f.n,sel);save();foodsUI();plan()}}}catch(e){window.__f27=e}};
 }catch(e){window.__f27=e}})();
 /* ===== feat29: correccion de alimentos, paquete base, novedades ===== */
-(()=>{try{const ISA=APPN=='a',VER='v35';
+(()=>{try{const ISA=APPN=='a',VER='v36';
 const FX=[['Galleta wafer de chocolate',30,{p:6.7,c:63.3,g:26.7,k:520}],['Chocolate amargo 70% (porción)',55,{p:10,c:35,g:50,k:630}],['Ferrero Rocher',53.8,{p:7.7,c:38.5,g:42.3,k:566}],['Turrón de maní',33.3,{p:20,c:40,g:33.3,k:540}],['Barra de granola con miel',20,{p:10,c:66.7,g:20,k:487}],['Macadamia tostada sin sal',79.8,{p:7.9,c:13.8,g:75.8,k:718}],['Macadamia tostada con sal',79.8,{p:7.9,c:13.8,g:75.8,k:718}]];
 const fx=a=>{let n=0;(a||[]).forEach(f=>{if(!f)return;FX.forEach(x=>{if(f.n==x[0]&&Math.abs((+f.g||0)-x[1])<.2){Object.assign(f,x[2]);n++}})});return n};
 const WH=/^(plátano|naranja|manzana|mandarina|durazno|mango|guayaba|pomelo|chirimoya|papa|camote|choclo|marraqueta|pan|tamal|huminta|sonso|salteña|tortilla|pera|ciruela|kiwi)$/,CF2={'Tofu':'p','Leche de soya (vaso 250 ml)':'p'};
@@ -3179,6 +3179,19 @@ const chk=()=>{navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});addEventListener('focus',chk);addEventListener('online',chk);
 setInterval(chk,10*60*1000);setTimeout(chk,4000);
 }catch(e){window.__f33=e}})();
+/* ===== feat34: endurecimiento (auditoria) ===== */
+(()=>{try{const ISA=APPN=='a';
+// 5) No permitir que otra pagina incruste la app en un marco
+try{if(top!==self){document.documentElement.style.display='none';try{top.location.replace(self.location.href)}catch(e){}}}catch(e){document.documentElement.style.display='none'}
+if(!ISA)return;
+// 1) Contrasenas de clientes: minimo 12 caracteres (si es corta se reemplaza por una segura)
+const gen=()=>{const al='abcdefghjkmnpqrstuvwxyz23456789';return[...crypto.getRandomValues(new Uint8Array(14))].map(x=>al[x%al.length]).join('')};
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.matches||!t.matches('[data-k="pass"]'))return;if(t.value.trim().length>=12)return;t.value=gen();t.dispatchEvent(new Event('input',{bubbles:true}));try{toast('La contraseña debe tener 12 o más caracteres. Se generó una segura.')}catch(x){}},true);
+// 3) Avisos en Seguridad: contraseñas cortas y PIN desactivado
+const cut=()=>Object.keys(S.profiles||{}).filter(k=>{const p=S.profiles[k]&&S.profiles[k].p;return p&&p.pass&&String(p.pass).length<12});
+const mount=()=>{const h=document.getElementById('sec');if(!h)return;const sh=cut(),pin=window.AVDPIN&&AVDPIN.on(),any=Object.values(S.profiles||{}).some(x=>x&&x.p&&x.p.pass);const html=(sh.length?'<p style="margin:0 0 6px;color:#C24141"><b>Contraseñas cortas:</b> '+sh.map(esc).join(', ')+'. Genera una nueva contraseña segura (botón «Generar») y reenvía el código a ese cliente.</p>':'')+(any&&!pin?'<p style="margin:0;color:#C24141"><b>Tu PIN está desactivado:</b> las contraseñas de tus clientes están guardadas sin cifrar en este dispositivo. Activa el PIN.</p>':'');let b=document.getElementById('au34');if(!html){if(b)b.remove();return}if(!b){b=document.createElement('div');b.id='au34';b.className='cx';b.style.cssText='margin:0 0 10px';h.insertBefore(b,h.children[1]||null)}if(b.innerHTML!==html)b.innerHTML=html};
+setInterval(mount,2000);
+}catch(e){window.__f34=e}})();
 /* ===== feat26c: cliente simplificado: Plan de la semana, Alimentos y Seguir dieta con checks ===== */
 (()=>{try{const ISA=APPN=='a';if(APPN!='c'&&!ISA)return;const cur=()=>ISA||typeof S.sel=='number'?S.sel:td();
 const TYPES=[['descanso','Descanso',[]],['liviano','Liviano',[{i:'liviano',m:45}]],['mediano','Mediano',[{i:'mediano',m:60}]],['fuerte','Fuerte',[{i:'fuerte',m:60}]],['muy','Muy fuerte (doble turno)',[{i:'fuerte',m:75},{i:'fuerte',m:75}]],['pre','Prepartido (carga)',[]],['partido','Partido',[{i:'partido',m:90}]]];
